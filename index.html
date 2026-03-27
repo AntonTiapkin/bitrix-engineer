@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статистика по инженерам</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://api.bitrix24.com/api/v1/"></script>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Bitrix24 CRM</p>
+        <h1>Статистика по инженерам</h1>
+        <p class="subtitle">
+          Приложение загружает все сделки, считает успешные, сумму продаж и бонус инженеру
+          7% для сделок свыше 150 000 руб.
+        </p>
+      </div>
+      <button id="reloadButton" class="primary-button" type="button">Обновить отчет</button>
+    </section>
+
+    <section class="panel settings-panel">
+      <div class="settings-grid">
+        <label class="field">
+          <span>Поле инженера</span>
+          <input id="engineerFieldInput" type="text" value="UF_CRM_ENGINEER" placeholder="Например: UF_CRM_123456789">
+        </label>
+        <label class="field">
+          <span>Успешная стадия</span>
+          <input id="successStageInput" type="text" value="WON" placeholder="Например: WON">
+        </label>
+        <label class="field">
+          <span>Порог для бонуса, руб.</span>
+          <input id="bonusThresholdInput" type="number" value="150000" min="0" step="1000">
+        </label>
+        <label class="field">
+          <span>Процент бонуса инженеру</span>
+          <input id="bonusRateInput" type="number" value="7" min="0" step="0.1">
+        </label>
+      </div>
+      <p class="hint">
+        Инженер берется из поля сделки, которое вы укажете выше.
+      </p>
+    </section>
+
+    <section id="statusBox" class="panel status-box">Подключение к Bitrix24...</section>
+
+    <section class="summary-grid" id="summaryGrid">
+      <article class="panel summary-card">
+        <span class="summary-label">Всего сделок</span>
+        <strong id="totalDealsValue">0</strong>
+      </article>
+      <article class="panel summary-card">
+        <span class="summary-label">Успешных сделок</span>
+        <strong id="successfulDealsValue">0</strong>
+      </article>
+      <article class="panel summary-card">
+        <span class="summary-label">Сумма успешных сделок</span>
+        <strong id="successfulAmountValue">0 ₽</strong>
+      </article>
+      <article class="panel summary-card">
+        <span class="summary-label">Бонус инженеров</span>
+        <strong id="engineerBonusValue">0 ₽</strong>
+      </article>
+    </section>
+
+    <section class="tables-grid">
+      <article class="panel">
+        <div class="section-title">
+          <h2>Статистика по инженерам</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="engineersTable">
+            <thead>
+              <tr>
+                <th>Инженер</th>
+                <th>Всего сделок</th>
+                <th>Успешных</th>
+                <th>Сумма успешных</th>
+                <th>Бонус 7%</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <h2>Успешные сделки</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="dealsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Сделка</th>
+              <th>Инженер</th>
+              <th>Сумма</th>
+              <th>Бонус инженеру</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
